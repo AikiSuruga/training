@@ -1,7 +1,7 @@
 {
   "name": "ベースボール・チャレンジ",
   "short_name": "野球トレ",
-  "description": "中学1年生の野球少年向け体力トレーニング管理アプリ（AM/PMメニュー・フォーム解説・レーダーチャート）",
+  "description": "中学1年生の野球少年向け体力トレーニング管理アプリ（AM/PMメニュー・屋外ランニング・フォーム解説・レーダーチャート）",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -98,45 +98,34 @@
     background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
     border: 1.5px solid #fed7aa;
   }
-  .login-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+  .run-card {
+    background: linear-gradient(135deg, #f0fdf4 0%, #ecfeff 100%);
+    border: 1.5px solid #86efac;
   }
-  .login-info {
-    min-width: 0;
-    flex: 1;
+  .outdoor-badge {
+    display: inline-block; font-size: 10.5px; padding: 2px 8px; border-radius: 99px;
+    background: #10b981; color: #ffffff; font-weight: 800; white-space: nowrap;
   }
+  .login-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .login-info { min-width: 0; flex: 1; }
 
   .btn {
     background: linear-gradient(135deg, var(--primary), var(--primary-2));
     color: #fff; border: none; border-radius: 12px;
     padding: 9px 14px; font-weight: 800; font-size: 13px;
     white-space: nowrap; flex-shrink: 0;
-    cursor: pointer; transition: transform .12s ease, box-shadow .12s ease;
+    cursor: pointer; transition: transform .12s ease;
     box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
   }
   .btn:active { transform: scale(0.95); }
-  .btn:disabled {
-    background: #cbd5e1; color: #64748b; box-shadow: none; cursor: default;
-  }
-  .btn-sub {
-    background: #f1f5f9; color: var(--text);
-    border: 1px solid #e2e8f0; box-shadow: none;
-  }
-  .btn-sky {
-    background: linear-gradient(135deg, #0ea5e9, #3b82f6);
-    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.28);
-  }
+  .btn:disabled { background: #cbd5e1; color: #64748b; box-shadow: none; cursor: default; }
+  .btn-sub { background: #f1f5f9; color: var(--text); border: 1px solid #e2e8f0; box-shadow: none; }
+  .btn-sky { background: linear-gradient(135deg, #0ea5e9, #3b82f6); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.28); }
+  .btn-mint { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28); }
   .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 10px; }
 
   .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .section-title {
-    font-weight: 800; font-size: 14.5px;
-    display: flex; align-items: center; gap: 5px;
-    white-space: nowrap;
-  }
+  .section-title { font-weight: 800; font-size: 14.5px; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
 
   .must-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .must-box {
@@ -144,80 +133,59 @@
     border: 1px solid #e0f2fe;
     border-radius: 14px; padding: 10px;
   }
-  .must-head {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 4px;
-    white-space: nowrap;
-  }
+  .must-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; white-space: nowrap; }
   .must-val { font-size: 12px; font-weight: 800; color: var(--sky-dark); white-space: nowrap; }
-  .bar {
-    height: 9px; background: #e2e8f0; border-radius: 99px;
-    overflow: hidden; margin-top: 7px;
-  }
-  .bar > div {
-    height: 100%;
-    background: linear-gradient(90deg, #0ea5e9, #10b981);
-    border-radius: 99px;
-    transition: width .35s cubic-bezier(.22,1,.36,1);
-  }
+  .bar { height: 9px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 7px; }
+  .bar > div { height: 100%; background: linear-gradient(90deg, #0ea5e9, #10b981); border-radius: 99px; transition: width .35s cubic-bezier(.22,1,.36,1); }
 
-  .tabs {
-    display: flex; gap: 6px; margin-bottom: 12px;
-    background: #f1f5f9; padding: 4px; border-radius: 14px;
-  }
+  .tabs { display: flex; gap: 6px; margin-bottom: 12px; background: #f1f5f9; padding: 4px; border-radius: 14px; }
   .tab {
     flex: 1; text-align: center; padding: 8px 6px; border-radius: 10px;
-    color: var(--muted); font-weight: 800; font-size: 13px;
-    white-space: nowrap;
+    color: var(--muted); font-weight: 800; font-size: 13px; white-space: nowrap;
     cursor: pointer; transition: all .2s ease;
   }
-  .tab.active {
-    background: #ffffff; color: var(--primary);
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
-  }
+  .tab.active { background: #ffffff; color: var(--primary); box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08); }
 
-  /* メニューカード：スマホでも絶対に段落ち・崩れさせない2段構成 */
   .item {
     display: flex; flex-direction: column; gap: 8px;
     padding: 12px; margin-bottom: 8px;
-    background: var(--card-soft);
-    border: 1px solid #edf2f7;
-    border-radius: 16px;
-    transition: border-color .15s;
+    background: var(--card-soft); border: 1px solid #edf2f7; border-radius: 16px;
   }
   .item:last-child { margin-bottom: 0; }
   .item.done { background: #ecfdf5; border-color: #a7f3d0; }
-  .item-top {
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
-  }
+  .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .cat-pill {
     display: inline-block; font-size: 10.5px; padding: 2px 7px; border-radius: 99px;
-    background: #e0f2fe; color: #0369a1; margin-right: 5px; font-weight: 800;
-    vertical-align: middle; white-space: nowrap;
+    background: #e0f2fe; color: #0369a1; margin-right: 5px; font-weight: 800; vertical-align: middle; white-space: nowrap;
   }
+  .cat-pill.run { background: #dcfce7; color: #166534; }
   .item-name { font-weight: 800; font-size: 14px; color: var(--text); line-height: 1.35; }
-  .item-bottom {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  }
+  .item-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .item-sub { font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; }
-  .item-actions {
-    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
-  }
-
+  .item-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .add-item {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    padding: 10px 12px; margin-bottom: 8px;
-    background: var(--card-soft); border: 1px solid #edf2f7; border-radius: 14px;
+    padding: 10px 12px; margin-bottom: 8px; background: var(--card-soft); border: 1px solid #edf2f7; border-radius: 14px;
+  }
+
+  .run-empty {
+    background: rgba(255,255,255,0.75);
+    border: 1px dashed #86efac;
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #166534;
+    line-height: 1.5;
   }
 
   input[type="number"], input[type="text"], select {
-    background: #ffffff; color: var(--text);
-    border: 1.5px solid #cbd5e1;
-    border-radius: 10px; padding: 6px 8px; font-size: 13px; font-weight: 700;
-    outline: none;
+    background: #ffffff; color: var(--text); border: 1.5px solid #cbd5e1;
+    border-radius: 10px; padding: 6px 8px; font-size: 13px; font-weight: 700; outline: none;
   }
   input[type="number"]:focus, input[type="text"]:focus, select:focus {
-    border-color: var(--sky);
-    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+    border-color: var(--sky); box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
   }
   input[type="number"] { width: 64px; text-align: right; }
 
@@ -225,75 +193,88 @@
     position: fixed; bottom: 10px; left: 12px; right: 12px; z-index: 30;
     max-width: 696px; margin: 0 auto;
     background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(226, 232, 240, 0.95);
-    border-radius: 22px;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 22px;
     box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.18);
     display: flex; justify-content: space-around; padding: 6px 4px;
   }
   nav button {
     background: none; border: none; color: #64748b; font-size: 11px; font-weight: 700;
     display: flex; flex-direction: column; align-items: center; gap: 2px;
-    padding: 5px 12px; border-radius: 14px; cursor: pointer; transition: all .15s;
-    white-space: nowrap;
+    padding: 5px 12px; border-radius: 14px; cursor: pointer; white-space: nowrap;
   }
-  nav button.active {
-    color: var(--sky-dark); background: #e0f2fe; font-weight: 800;
-  }
+  nav button.active { color: var(--sky-dark); background: #e0f2fe; font-weight: 800; }
   nav button span { font-size: 19px; line-height: 1; }
 
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 10px; }
   .cal-head { text-align: center; font-size: 11px; color: var(--muted); font-weight: 800; padding-bottom: 4px; }
   .cal-day {
-    aspect-ratio: 1; border-radius: 10px; background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 700;
+    aspect-ratio: 1; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
   }
   .cal-day.today { border: 2px solid var(--primary); background: #fff7ed; color: var(--primary); }
   .cal-day .stamp { font-size: 14px; line-height: 1; margin-top: 2px; }
 
   .stat-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .stat-table th, .stat-table td {
-    padding: 10px 6px; border-bottom: 1px solid #f1f5f9; text-align: left;
-  }
+  .stat-table th, .stat-table td { padding: 10px 6px; border-bottom: 1px solid #f1f5f9; text-align: left; }
   .stat-table th { color: var(--muted); font-size: 12px; font-weight: 800; white-space: nowrap; }
   .stat-table td:last-child, .stat-table th:last-child { text-align: right; font-weight: 800; color: var(--sky-dark); white-space: nowrap; }
 
   .modal-bg {
     display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
-    backdrop-filter: blur(4px);
-    z-index: 50; align-items: center; justify-content: center; padding: 14px;
+    backdrop-filter: blur(4px); z-index: 50; align-items: center; justify-content: center; padding: 14px;
   }
   .modal-bg.open { display: flex; }
   .modal {
     background: #ffffff; border: 1px solid var(--border); border-radius: 22px;
-    width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; padding: 16px;
+    width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; padding: 16px;
     box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.28);
   }
+
   .anim-stage {
     background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 100%);
-    border: 1.5px dashed #7dd3fc;
-    border-radius: 16px; height: 150px;
-    display: flex; align-items: center; justify-content: center; margin: 10px 0;
+    border: 1.5px solid #bae6fd;
+    border-radius: 16px; height: 190px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin: 10px 0; position: relative; overflow: hidden;
   }
-  .anim-dot {
-    width: 34px; height: 34px; border-radius: 50%;
-    background: linear-gradient(135deg, #ff6b35, #fbbf24);
-    box-shadow: 0 0 0 10px rgba(255, 107, 53, 0.18);
-    animation: bounce 1.05s ease-in-out infinite;
+  .anim-badge {
+    position: absolute; top: 8px; left: 10px;
+    background: rgba(255,255,255,0.88); color: #0369a1;
+    font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px;
+    border: 1px solid #bae6fd;
   }
-  @keyframes bounce {
-    0%, 100% { transform: translateY(26px) scale(1.1, 0.9); }
-    50% { transform: translateY(-28px) scale(0.95, 1.05); }
+  .anim-svg { width: 220px; height: 170px; overflow: visible; }
+
+  .mode-squat .athlete-body { animation: sqBody 1.2s ease-in-out infinite; transform-origin: 110px 140px; }
+  @keyframes sqBody { 0%, 100% { transform: translateY(0px) scaleY(1); } 50% { transform: translateY(22px) scaleY(0.84); } }
+  .mode-core .athlete-torso { animation: coreCrunch 1.2s ease-in-out infinite; transform-origin: 110px 125px; }
+  @keyframes coreCrunch { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-28deg); } }
+  .mode-swing .athlete-bat { animation: batSwing 1.1s ease-in-out infinite; transform-origin: 108px 72px; }
+  @keyframes batSwing { 0% { transform: rotate(-65deg); } 45% { transform: rotate(75deg); } 100% { transform: rotate(-65deg); } }
+  .mode-upper .athlete-arm { animation: armPush 1.1s ease-in-out infinite; transform-origin: 110px 70px; }
+  @keyframes armPush { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(14px); } }
+  .mode-wrist .athlete-wrist { animation: wristTurn 0.9s ease-in-out infinite; transform-origin: 132px 82px; }
+  @keyframes wristTurn { 0%, 100% { transform: rotate(-30deg); } 50% { transform: rotate(35deg); } }
+  .mode-field .athlete-all { animation: fieldStep 1.2s ease-in-out infinite; transform-origin: 110px 140px; }
+  @keyframes fieldStep { 0%, 100% { transform: translateX(-10px) translateY(8px) scaleY(0.92); } 50% { transform: translateX(12px) translateY(0px) scaleY(1); } }
+  .mode-run .athlete-all { animation: runStride 0.65s ease-in-out infinite; transform-origin: 110px 140px; }
+  @keyframes runStride { 0%, 100% { transform: translateX(-14px) translateY(0px) rotate(6deg); } 50% { transform: translateX(14px) translateY(-10px) rotate(-2deg); } }
+
+  .paused * { animation-play-state: paused !important; }
+  .slow * { animation-duration: 2.4s !important; }
+
+  .yt-wrap { width: 100%; height: 215px; border-radius: 14px; overflow: hidden; background: #0f172a; position: relative; }
+  iframe.yt { width: 100%; height: 100%; border: 0; display: block; }
+  .yt-placeholder {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 16px; color: #f8fafc; gap: 10px;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
   }
-  .paused .anim-dot { animation-play-state: paused; }
-  .slow .anim-dot { animation-duration: 2.1s; }
-  iframe.yt { width: 100%; height: 220px; border: 0; border-radius: 14px; background: #0f172a; }
+  .yt-edit-box { margin-top: 10px; padding: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; }
   .muted { color: var(--muted); font-size: 12px; font-weight: 600; }
 
-  /* 特に幅の狭いスマホ（390px以下）用の微調整 */
   @media (max-width: 390px) {
     .login-card .section-title { font-size: 13.5px; }
     .btn { padding: 8px 11px; font-size: 12px; }
@@ -341,6 +322,16 @@
           <div class="bar"><div id="mustSwingBar" style="width:0%"></div></div>
         </div>
       </div>
+    </div>
+
+    <!-- 屋外ランニング（AM/PMとは別枠） -->
+    <div class="card run-card">
+      <div class="row" style="margin-bottom:8px;">
+        <div class="section-title">🏃 屋外ランニング <span class="outdoor-badge">屋外</span></div>
+        <button class="btn btn-sm btn-mint" onclick="openRunAddModal()">＋ 追加</button>
+      </div>
+      <div class="muted" id="runDayHint" style="margin-bottom:10px;">月・水・金：8kmラン ／ 火・水：ダッシュ練習</div>
+      <div id="runList"></div>
     </div>
 
     <div class="card">
@@ -426,10 +417,37 @@
       <div class="tab" id="mtab-video" onclick="switchModalTab('video')">動画解説</div>
     </div>
     <div id="mBodyForm">
-      <div class="anim-stage" id="animStage"><div class="anim-dot"></div></div>
+      <div class="anim-stage" id="animStage">
+        <div class="anim-badge" id="animBadge">フォーム動き</div>
+        <svg class="anim-svg" viewBox="0 0 220 170" id="animSvg">
+          <line x1="20" y1="145" x2="200" y2="145" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+          <g class="athlete-all athlete-body">
+            <line x1="100" y1="102" x2="86" y2="143" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>
+            <line x1="120" y1="102" x2="134" y2="143" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>
+            <g class="athlete-torso athlete-arm">
+              <rect x="92" y="56" width="36" height="50" rx="14" fill="#0ea5e9"/>
+              <circle cx="110" cy="38" r="15" fill="#fde68a" stroke="#0f172a" stroke-width="2"/>
+              <path d="M95 34 Q110 20 125 34 Z" fill="#ff6b35"/>
+              <line x1="115" y1="34" x2="132" y2="34" stroke="#ff6b35" stroke-width="4" stroke-linecap="round"/>
+              <line x1="92" y1="68" x2="72" y2="92" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+              <g class="athlete-wrist">
+                <line x1="128" y1="68" x2="152" y2="86" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="154" cy="88" r="5" fill="#ff6b35"/>
+              </g>
+              <g class="athlete-bat" id="svgBat" style="display:none;">
+                <line x1="112" y1="70" x2="178" y2="36" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+              </g>
+              <circle cx="110" cy="82" r="11" fill="#ff6b35" opacity="0.55">
+                <animate attributeName="r" values="8;13;8" dur="1.1s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.7;0.25;0.7" dur="1.1s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+          </g>
+        </svg>
+      </div>
       <div class="row" style="justify-content:center;margin-bottom:12px;">
-        <button class="btn btn-sm btn-sub" onclick="togglePause()">再生 / 停止</button>
-        <button class="btn btn-sm btn-sub" onclick="toggleSlow()">スロー切替</button>
+        <button class="btn btn-sm btn-sub" id="pauseBtn" onclick="togglePause()">⏸ 一時停止</button>
+        <button class="btn btn-sm btn-sub" id="slowBtn" onclick="toggleSlow()">🐢 スロー</button>
       </div>
       <div style="font-size:13px;line-height:1.65;background:#f8fafc;padding:12px;border-radius:14px;">
         <div><strong>✨ 効果：</strong><span id="mEffect"></span></div>
@@ -437,16 +455,30 @@
       </div>
     </div>
     <div id="mBodyVideo" style="display:none;">
-      <iframe class="yt" id="ytFrame" allowfullscreen></iframe>
-      <div class="row" style="margin-top:10px;">
-        <a id="ytLink" target="_blank" class="btn btn-sm btn-sky" style="text-decoration:none;">YouTubeで開く</a>
-        <span class="muted">関連動画を検索表示</span>
+      <div class="yt-wrap" id="ytWrap">
+        <iframe class="yt" id="ytFrame" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="yt-placeholder" id="ytPlaceholder" style="display:none;">
+          <div style="font-size:32px;">▶️</div>
+          <div style="font-size:13px;font-weight:700;">下のボタンからYouTube動画を探して<br>URLを貼るとここに埋め込めます！</div>
+          <a id="ytSearchBtn" target="_blank" rel="noopener" class="btn btn-sm" style="text-decoration:none;">YouTubeで動画を探す</a>
+        </div>
+      </div>
+      <div class="yt-edit-box">
+        <div class="muted" style="margin-bottom:6px;">🎬 この種目のYouTube URL（または動画ID）を登録</div>
+        <div class="row">
+          <input type="text" id="ytCustomInput" placeholder="例: https://youtu.be/xxxx" style="flex:1;min-width:0;">
+          <button class="btn btn-sm btn-sky" onclick="saveCustomYt()">保存</button>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <a id="ytLink" target="_blank" rel="noopener" class="muted" style="color:#0284c7;text-decoration:underline;">YouTube検索結果を開く</a>
+          <button class="btn btn-sm btn-sub" onclick="clearCustomYt()">リセット</button>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- 追加モーダル -->
+<!-- AM/PM 追加モーダル -->
 <div class="modal-bg" id="addModal">
   <div class="modal">
     <div class="row" style="margin-bottom:10px;">
@@ -457,29 +489,59 @@
   </div>
 </div>
 
+<!-- 屋外ランニング 追加モーダル -->
+<div class="modal-bg" id="runAddModal">
+  <div class="modal">
+    <div class="row" style="margin-bottom:10px;">
+      <div class="section-title">＋ ランニングを追加</div>
+      <button class="btn btn-sm btn-sub" onclick="closeModal('runAddModal')">閉じる</button>
+    </div>
+    <div id="runAddList"></div>
+  </div>
+</div>
+
 <script>
-const EXERCISES = [
-  {id:'abs', name:'腹筋', cat:'体幹', unit:'回', target:150, effect:'打撃の軸を安定させ、スイングスピードを上げる。', how:'膝を立てて仰向けになり、息を吐きながらへそを見るように上体を起こす。', yt:'腹筋 トレーニング 野球'},
-  {id:'swing', name:'素振り', cat:'打撃', unit:'回', target:150, effect:'ミート力と体幹を使ったスイングの再現性を高める。', how:'トップの位置を確認し、下半身主導で鋭く振り抜く。', yt:'野球 素振り やり方 中学生'},
-  {id:'back', name:'背筋', cat:'体幹', unit:'回', target:30, effect:'姿勢を保ち、スイングや送球のパワーを伝える。', how:'うつ伏せから胸を軽く反らし、ゆっくり下ろす。', yt:'背筋 トレーニング 自宅'},
-  {id:'pushup', name:'腕立て伏せ', cat:'上半身', unit:'回', target:20, effect:'押し出す力と肩まわりの安定性を強化。', how:'頭からかかとを一直線にし、胸を床に近づけて押し上げる。', yt:'腕立て伏せ 正しいフォーム'},
-  {id:'squat', name:'スクワット', cat:'下半身', unit:'回', target:30, effect:'打撃・投球の土台となる下半身を強化。', how:'お尻を後ろに引き、膝がつま先より前に出すぎないよう腰を落とす。', yt:'スクワット 正しいやり方'},
-  {id:'lunge', name:'ランジ', cat:'下半身', unit:'回', target:20, effect:'片足バランスと一歩目のスピードを高める。', how:'大きく一歩踏み出し、前後の膝を90度に曲げて戻る。', yt:'ランジ トレーニング 下半身'},
-  {id:'plank', name:'プランク', cat:'体幹', unit:'秒', target:60, effect:'全身の連動と体幹のブレ防止。', how:'肘とつま先で体を支え、腰が反ったり上がったりしないようキープ。', yt:'プランク 正しいやり方'},
-  {id:'sideplank', name:'サイドプランク', cat:'体幹', unit:'秒', target:40, effect:'横方向のブレを防ぎ、守備の切り返しを安定させる。', how:'横向きに肘をつき、体を一直線に保ってキープ。', yt:'サイドプランク やり方'},
-  {id:'hiplift', name:'ヒップリフト', cat:'下半身', unit:'回', target:20, effect:'お尻（大臀筋）を鍛えて加速力アップ。', how:'仰向けで膝を立て、お尻を高く持ち上げて1秒止める。', yt:'ヒップリフト やり方'},
-  {id:'calf', name:'カーフレイズ', cat:'下半身', unit:'回', target:30, effect:'スタートダッシュと跳躍力を強化。', how:'かかとをゆっくり高く上げ、ゆっくり下ろす。', yt:'カーフレイズ やり方'},
-  {id:'grip', name:'ハンドグリップ', cat:'前腕・手首', unit:'回', target:30, effect:'握力を高め、バットコントロールを安定させる。', how:'しっかり握り込み、ゆっくり開くのを繰り返す。', yt:'ハンドグリップ 鍛え方 野球'},
-  {id:'snapball', name:'スナップボール', cat:'前腕・手首', unit:'回', target:30, effect:'リストのスナップとリリース感覚を磨く。', how:'肘を固定し、手首だけで柔らかくボールを回す・弾く。', yt:'野球 リスト トレーニング'},
-  {id:'pronation', name:'プロネーション／スピネーション', cat:'前腕・手首', unit:'回', target:20, effect:'前腕の回内・回外を鍛え、投球のキレとケガ予防。', how:'ペットボトル等を持ち、前腕をゆっくり内側・外側にひねる。', yt:'プロネーション スピネーション 野球'},
-  {id:'field_gb', name:'ゴロ捕球姿勢から送球', cat:'守備', unit:'回', target:20, effect:'捕球から送球への体重移動をスムーズにする。', how:'低い姿勢で捕球イメージを作り、ステップして送球動作まで行う。', yt:'野球 ゴロ 捕球 送球 フォーム'},
-  {id:'field_2b_ss', name:'ゴロ→セカンドスロー（ショート編）', cat:'守備', unit:'回', target:15, effect:'逆シングルや正面から二塁への素早い送球動作。', how:'捕球後すぐに右足を軸に体を二塁方向へ切り替えて送球動作。', yt:'ショート セカンドスロー ゲッツー'},
-  {id:'field_2b_2b', name:'ゴロ→セカンドスロー（セカンド編）', cat:'守備', unit:'回', target:15, effect:'トスや短い距離の正確な送球フォーム。', how:'低く構えて捕球し、コンパクトなスローで二塁へ送るイメージ。', yt:'セカンド ゲッツー トス 練習'},
-  {id:'field_relay', name:'中継からバックホーム', cat:'守備', unit:'回', target:15, effect:'カットマンの向きづくりと素早い反転スロー。', how:'グラブ側を本塁に向けて構え、半身で捕って素早くホームへ送球動作。', yt:'野球 中継プレー バックホーム 練習'},
-  {id:'jump', name:'ジャンプスクワット', cat:'下半身', unit:'回', target:15, effect:'瞬発力と爆発的なスタート力を鍛える。', how:'スクワットから真上に高くジャンプし、柔らかく着地する。', yt:'ジャンプスクワット やり方'},
-  {id:'stretch', name:'股関節ストレッチ', cat:'体幹', unit:'秒', target:60, effect:'可動域を広げてケガ予防＆フォーム改善。', how:'痛みがない範囲で呼吸を止めずにじっくり伸ばす。', yt:'野球 股関節 ストレッチ'},
-  {id:'shadow_pitch', name:'シャドーピッチング', cat:'守備', unit:'回', target:20, effect:'体重移動とリリースの安定化。', how:'タオル等を使い、鏡でフォームを確認しながら振る。', yt:'シャドーピッチング やり方'}
+const RUN_EXERCISES = [
+  {id:'run_8km', name:'8kmラン', cat:'屋外ラン', mode:'run', unit:'km', target:8, effect:'試合終盤までバテない心肺機能と下半身の持久力をつける。', how:'背筋を伸ばし、呼吸のリズムを保ちながら一定ペースで走り切る。', yt:'野球 ランニング 持久力 8km'},
+  {id:'run_dash', name:'ダッシュ練習', cat:'屋外ラン', mode:'run', unit:'本', target:10, effect:'塁間走・守備の一歩目の爆発的な加速力とスピードを鍛える。', how:'30〜50mを全力で駆け抜け、歩いて戻って呼吸を整えてから繰り返す。', yt:'野球 ダッシュ 練習 走り方'}
 ];
+
+const EXERCISES = [
+  {id:'abs', name:'腹筋', cat:'体幹', mode:'core', unit:'回', target:150, effect:'打撃の軸を安定させ、スイングスピードを上げる。', how:'膝を立てて仰向けになり、息を吐きながらへそを見るように上体を起こす。', yt:'腹筋 トレーニング 野球'},
+  {id:'swing', name:'素振り', cat:'打撃', mode:'swing', unit:'回', target:150, effect:'ミート力と体幹を使ったスイングの再現性を高める。', how:'トップの位置を確認し、下半身主導で鋭く振り抜く。', yt:'野球 素振り やり方 中学生'},
+  {id:'back', name:'背筋', cat:'体幹', mode:'core', unit:'回', target:30, effect:'姿勢を保ち、スイングや送球のパワーを伝える。', how:'うつ伏せから胸を軽く反らし、ゆっくり下ろす。', yt:'背筋 トレーニング 自宅'},
+  {id:'pushup', name:'腕立て伏せ', cat:'上半身', mode:'upper', unit:'回', target:20, effect:'押し出す力と肩まわりの安定性を強化。', how:'頭からかかとを一直線にし、胸を床に近づけて押し上げる。', yt:'腕立て伏せ 正しいフォーム'},
+  {id:'squat', name:'スクワット', cat:'下半身', mode:'squat', unit:'回', target:30, effect:'打撃・投球の土台となる下半身を強化。', how:'お尻を後ろに引き、膝がつま先より前に出すぎないよう腰を落とす。', yt:'スクワット 正しいやり方'},
+  {id:'lunge', name:'ランジ', cat:'下半身', mode:'squat', unit:'回', target:20, effect:'片足バランスと一歩目のスピードを高める。', how:'大きく一歩踏み出し、前後の膝を90度に曲げて戻る。', yt:'ランジ トレーニング 下半身'},
+  {id:'plank', name:'プランク', cat:'体幹', mode:'core', unit:'秒', target:60, effect:'全身の連動と体幹のブレ防止。', how:'肘とつま先で体を支え、腰が反ったり上がったりしないようキープ。', yt:'プランク 正しいやり方'},
+  {id:'sideplank', name:'サイドプランク', cat:'体幹', mode:'core', unit:'秒', target:40, effect:'横方向のブレを防ぎ、守備の切り返しを安定させる。', how:'横向きに肘をつき、体を一直線に保ってキープ。', yt:'サイドプランク やり方'},
+  {id:'hiplift', name:'ヒップリフト', cat:'下半身', mode:'squat', unit:'回', target:20, effect:'お尻（大臀筋）を鍛えて加速力アップ。', how:'仰向けで膝を立て、お尻を高く持ち上げて1秒止める。', yt:'ヒップリフト やり方'},
+  {id:'calf', name:'カーフレイズ', cat:'下半身', mode:'squat', unit:'回', target:30, effect:'スタートダッシュと跳躍力を強化。', how:'かかとをゆっくり高く上げ、ゆっくり下ろす。', yt:'カーフレイズ やり方'},
+  {id:'grip', name:'ハンドグリップ', cat:'前腕・手首', mode:'wrist', unit:'回', target:30, effect:'握力を高め、バットコントロールを安定させる。', how:'しっかり握り込み、ゆっくり開くのを繰り返す。', yt:'ハンドグリップ 鍛え方 野球'},
+  {id:'snapball', name:'スナップボール', cat:'前腕・手首', mode:'wrist', unit:'回', target:30, effect:'リストのスナップとリリース感覚を磨く。', how:'肘を固定し、手首だけで柔らかくボールを回す・弾く。', yt:'野球 リスト トレーニング'},
+  {id:'pronation', name:'プロネーション／スピネーション', cat:'前腕・手首', mode:'wrist', unit:'回', target:20, effect:'前腕の回内・回外を鍛え、投球のキレとケガ予防。', how:'ペットボトル等を持ち、前腕をゆっくり内側・外側にひねる。', yt:'プロネーション スピネーション 野球'},
+  {id:'field_gb', name:'ゴロ捕球姿勢から送球', cat:'守備', mode:'field', unit:'回', target:20, effect:'捕球から送球への体重移動をスムーズにする。', how:'低い姿勢で捕球イメージを作り、ステップして送球動作まで行う。', yt:'野球 ゴロ 捕球 送球 フォーム'},
+  {id:'field_2b_ss', name:'ゴロ→セカンドスロー（ショート編）', cat:'守備', mode:'field', unit:'回', target:15, effect:'逆シングルや正面から二塁への素早い送球動作。', how:'捕球後すぐに右足を軸に体を二塁方向へ切り替えて送球動作。', yt:'ショート セカンドスロー ゲッツー'},
+  {id:'field_2b_2b', name:'ゴロ→セカンドスロー（セカンド編）', cat:'守備', mode:'field', unit:'回', target:15, effect:'トスや短い距離の正確な送球フォーム。', how:'低く構えて捕球し、コンパクトなスローで二塁へ送るイメージ。', yt:'セカンド ゲッツー トス 練習'},
+  {id:'field_relay', name:'中継からバックホーム', cat:'守備', mode:'field', unit:'回', target:15, effect:'カットマンの向きづくりと素早い反転スロー。', how:'グラブ側を本塁に向けて構え、半身で捕って素早くホームへ送球動作。', yt:'野球 中継プレー バックホーム 練習'},
+  {id:'jump', name:'ジャンプスクワット', cat:'下半身', mode:'squat', unit:'回', target:15, effect:'瞬発力と爆発的なスタート力を鍛える。', how:'スクワットから真上に高くジャンプし、柔らかく着地する。', yt:'ジャンプスクワット やり方'},
+  {id:'stretch', name:'股関節ストレッチ', cat:'体幹', mode:'core', unit:'秒', target:60, effect:'可動域を広げてケガ予防＆フォーム改善。', how:'痛みがない範囲で呼吸を止めずにじっくり伸ばす。', yt:'野球 股関節 ストレッチ'},
+  {id:'shadow_pitch', name:'シャドーピッチング', cat:'守備', mode:'field', unit:'回', target:20, effect:'体重移動とリリースの安定化。', how:'タオル等を使い、鏡でフォームを確認しながら振る。', yt:'シャドーピッチング やり方'}
+];
+
+const ALL_EXERCISES = [...RUN_EXERCISES, ...EXERCISES];
+
+// 曜日別デフォルト屋外ランニング（0=日, 1=月, 2=火, 3=水, 4=木, 5=金, 6=土）
+const RUN_SCHEDULE = {
+  0: [],                         // 日：野球あり（休み日は追加可能）
+  1: ['run_8km'],                // 月：8kmラン
+  2: ['run_dash'],               // 火：ダッシュ練習
+  3: ['run_8km', 'run_dash'],    // 水：8kmラン＋ダッシュ練習
+  4: [],                         // 木：自由日（追加可能）
+  5: ['run_8km'],                // 金：8kmラン
+  6: []                          // 土：野球あり（休み日は追加可能）
+};
+const DAY_NAMES = ['日', '月', '火', '水', '木', '金', '土'];
 
 const DEFAULT_AM = ['abs','swing','squat','lunge','plank','pushup','back','hiplift','calf','stretch'];
 const DEFAULT_PM = ['abs','swing','grip','snapball','pronation','sideplank','field_gb','field_2b_ss','field_2b_2b','field_relay'];
@@ -504,18 +566,29 @@ function createSampleState() {
   for (let i = 6; i >= 1; i--) {
     const ds = dateOffset(-i);
     logins[ds] = true;
+    const dow = new Date(ds + 'T00:00:00').getDay();
+    const runObj = {};
+    if (RUN_SCHEDULE[dow].includes('run_8km')) runObj.run_8km = 8;
+    if (RUN_SCHEDULE[dow].includes('run_dash')) runObj.run_dash = 10;
     logs[ds] = {
       AM: { abs: 150, swing: 150, squat: 30, plank: 60 },
-      PM: { abs: 150, swing: 150, field_gb: 20, grip: 30 }
+      PM: { abs: 150, swing: 150, field_gb: 20, grip: 30 },
+      RUN: runObj
     };
   }
-  return { nick: 'プレーヤー', points: 180, logins, logs, extra: { AM: [], PM: [] } };
+  return { nick: 'プレーヤー', points: 180, logins, logs, extra: { AM: [], PM: [], RUN: [] }, customYt: {} };
 }
 
 function loadState() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (!parsed.customYt) parsed.customYt = {};
+      if (!parsed.extra) parsed.extra = { AM: [], PM: [], RUN: [] };
+      if (!parsed.extra.RUN) parsed.extra.RUN = [];
+      return parsed;
+    }
   } catch (e) {}
   const s = createSampleState();
   localStorage.setItem(KEY, JSON.stringify(s));
@@ -525,7 +598,8 @@ function saveState() { localStorage.setItem(KEY, JSON.stringify(state)); }
 
 function getTodayLog() {
   const t = todayStr();
-  if (!state.logs[t]) state.logs[t] = { AM: {}, PM: {} };
+  if (!state.logs[t]) state.logs[t] = { AM: {}, PM: {}, RUN: {} };
+  if (!state.logs[t].RUN) state.logs[t].RUN = {};
   return state.logs[t];
 }
 
@@ -555,10 +629,72 @@ function saveVal(id, val) {
   renderAll();
 }
 
+function saveRunVal(id, val) {
+  const num = Math.max(0, parseFloat(val || 0));
+  const tl = getTodayLog();
+  const prev = tl.RUN[id] || 0;
+  tl.RUN[id] = num;
+  if (num > prev) state.points += Math.min(25, Math.max(5, Math.round((num - prev) * 2)));
+  saveState();
+  renderAll();
+}
+
 function getMenuIds(slot) {
   const base = slot === 'AM' ? DEFAULT_AM : DEFAULT_PM;
   const ex = (state.extra && state.extra[slot]) ? state.extra[slot] : [];
   return [...new Set([...base, ...ex])];
+}
+
+function getTodayRunIds() {
+  const dow = new Date().getDay();
+  const base = RUN_SCHEDULE[dow] || [];
+  const ex = (state.extra && state.extra.RUN) ? state.extra.RUN : [];
+  return [...new Set([...base, ...ex])];
+}
+
+function renderRunSection() {
+  const dow = new Date().getDay();
+  const dayLabel = DAY_NAMES[dow];
+  const hint = document.getElementById('runDayHint');
+  if (dow === 0 || dow === 6) {
+    hint.textContent = `今日（${dayLabel}）は野球の日！基本お休み（休みの日は「＋ 追加」で記録OK）`;
+  } else if (dow === 3) {
+    hint.textContent = `今日（${dayLabel}）は 8kmラン＆ダッシュ練習の日！（屋外）`;
+  } else if (dow === 1 || dow === 5) {
+    hint.textContent = `今日（${dayLabel}）は 8kmランの日！（屋外）`;
+  } else if (dow === 2) {
+    hint.textContent = `今日（${dayLabel}）は ダッシュ練習の日！（屋外）`;
+  } else {
+    hint.textContent = `今日（${dayLabel}）は自由日！必要なら「＋ 追加」で記録しよう`;
+  }
+
+  const ids = getTodayRunIds();
+  const tl = getTodayLog();
+  const runList = document.getElementById('runList');
+  if (!ids.length) {
+    runList.innerHTML = `<div class="run-empty">今日はランニングメニューはありません。<br>野球が休みの日などは右上の「＋ 追加」から入れられます！</div>`;
+    return;
+  }
+  runList.innerHTML = ids.map(id => {
+    const ex = RUN_EXERCISES.find(e => e.id === id);
+    if (!ex) return '';
+    const v = tl.RUN[id] || '';
+    const isDone = Number(v) >= ex.target;
+    return `
+      <div class="item ${isDone ? 'done' : ''}">
+        <div class="item-top">
+          <div class="item-name"><span class="cat-pill run">屋外</span>${ex.name}${isDone ? ' ✅' : ''}</div>
+          <button class="btn btn-sm btn-sub" onclick="openInfo('${ex.id}')">解説</button>
+        </div>
+        <div class="item-bottom">
+          <div class="item-sub">目安: ${ex.target}${ex.unit}</div>
+          <div class="item-actions">
+            <input type="number" min="0" step="${ex.id === 'run_8km' ? '0.5' : '1'}" value="${v}" placeholder="0" onchange="saveRunVal('${ex.id}', this.value)">
+            <span class="muted">${ex.unit}</span>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
 }
 
 function renderHome() {
@@ -582,10 +718,12 @@ function renderHome() {
   if (absTotal >= 300 && swTotal >= 300) {
     coach.textContent = `${name}、マスト目標クリア！最高にカッコいいぞ！🔥`;
   } else if (absTotal >= 150 || swTotal >= 150) {
-    coach.textContent = `${name}、いいペースだ！午後もこの調子でやり切ろう！✨`;
+    coach.textContent = `${name}、いいペースだ！午後も屋外ランもやり切ろう！✨`;
   } else {
     coach.textContent = `${name}、今日もナイスファイト！まずは腹筋と素振りからスタートだ！⚾`;
   }
+
+  renderRunSection();
 
   const ids = getMenuIds(curSlot);
   const list = document.getElementById('menuList');
@@ -611,18 +749,77 @@ function renderHome() {
   }).join('');
 }
 
+function extractYouTubeId(input) {
+  if (!input) return '';
+  const s = input.trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+  const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : '';
+}
+
+function updateVideoView() {
+  if (!curEx) return;
+  const q = encodeURIComponent(curEx.yt);
+  const searchUrl = `https://www.youtube.com/results?search_query=${q}`;
+  document.getElementById('ytLink').href = searchUrl;
+  document.getElementById('ytSearchBtn').href = searchUrl;
+
+  const savedId = (state.customYt && state.customYt[curEx.id]) ? state.customYt[curEx.id] : '';
+  document.getElementById('ytCustomInput').value = savedId ? `https://youtu.be/${savedId}` : '';
+
+  const frame = document.getElementById('ytFrame');
+  const ph = document.getElementById('ytPlaceholder');
+  if (savedId) {
+    frame.src = `https://www.youtube-nocookie.com/embed/${savedId}?rel=0`;
+    frame.style.display = 'block';
+    ph.style.display = 'none';
+  } else {
+    frame.src = '';
+    frame.style.display = 'none';
+    ph.style.display = 'flex';
+  }
+}
+
+function saveCustomYt() {
+  if (!curEx) return;
+  const raw = document.getElementById('ytCustomInput').value;
+  const id = extractYouTubeId(raw);
+  if (!id) {
+    alert('有効なYouTube URLまたは11桁の動画IDを入力してください。');
+    return;
+  }
+  if (!state.customYt) state.customYt = {};
+  state.customYt[curEx.id] = id;
+  saveState();
+  updateVideoView();
+}
+
+function clearCustomYt() {
+  if (!curEx) return;
+  if (state.customYt) delete state.customYt[curEx.id];
+  saveState();
+  updateVideoView();
+}
+
 function openInfo(id) {
-  curEx = EXERCISES.find(e => e.id === id);
+  curEx = ALL_EXERCISES.find(e => e.id === id);
   if (!curEx) return;
   document.getElementById('mTitle').textContent = `${curEx.name}（${curEx.cat}）`;
   document.getElementById('mEffect').textContent = curEx.effect;
   document.getElementById('mHow').textContent = curEx.how;
-  const q = encodeURIComponent(curEx.yt);
-  document.getElementById('ytFrame').src = `https://www.youtube.com/embed?listType=search&list=${q}`;
-  document.getElementById('ytLink').href = `https://www.youtube.com/results?search_query=${q}`;
+
+  const stage = document.getElementById('animStage');
+  stage.className = `anim-stage mode-${curEx.mode || 'core'}`;
+  document.getElementById('animBadge').textContent = `${curEx.cat}の動きイメージ`;
+  document.getElementById('svgBat').style.display = (curEx.mode === 'swing') ? 'block' : 'none';
+  document.getElementById('pauseBtn').textContent = '⏸ 一時停止';
+  document.getElementById('slowBtn').textContent = '🐢 スロー';
+
+  updateVideoView();
   switchModalTab('form');
   document.getElementById('infoModal').classList.add('open');
 }
+
 function closeModal(id) {
   document.getElementById(id).classList.remove('open');
   if (id === 'infoModal') document.getElementById('ytFrame').src = '';
@@ -633,8 +830,16 @@ function switchModalTab(t) {
   document.getElementById('mBodyForm').style.display = t==='form' ? 'block' : 'none';
   document.getElementById('mBodyVideo').style.display = t==='video' ? 'block' : 'none';
 }
-function togglePause() { document.getElementById('animStage').classList.toggle('paused'); }
-function toggleSlow() { document.getElementById('animStage').classList.toggle('slow'); }
+function togglePause() {
+  const st = document.getElementById('animStage');
+  const isPaused = st.classList.toggle('paused');
+  document.getElementById('pauseBtn').textContent = isPaused ? '▶️ 再生' : '⏸ 一時停止';
+}
+function toggleSlow() {
+  const st = document.getElementById('animStage');
+  const isSlow = st.classList.toggle('slow');
+  document.getElementById('slowBtn').textContent = isSlow ? '⚡ 通常速度' : '🐢 スロー';
+}
 
 function openAddModal() {
   const cur = new Set(getMenuIds(curSlot));
@@ -649,10 +854,31 @@ function openAddModal() {
   document.getElementById('addModal').classList.add('open');
 }
 function addMenu(id) {
-  if (!state.extra) state.extra = { AM: [], PM: [] };
+  if (!state.extra) state.extra = { AM: [], PM: [], RUN: [] };
   if (!state.extra[curSlot].includes(id)) state.extra[curSlot].push(id);
   saveState();
   closeModal('addModal');
+  renderHome();
+}
+
+function openRunAddModal() {
+  const cur = new Set(getTodayRunIds());
+  const opts = RUN_EXERCISES.filter(e => !cur.has(e.id));
+  document.getElementById('runAddList').innerHTML = opts.length
+    ? opts.map(e => `
+      <div class="add-item">
+        <div class="item-name"><span class="cat-pill run">屋外</span>${e.name}（目安 ${e.target}${e.unit}）</div>
+        <button class="btn btn-sm btn-mint" onclick="addRunMenu('${e.id}')">追加</button>
+      </div>`).join('')
+    : '<div class="muted">8kmラン・ダッシュ練習の両方がすでに表示されています。</div>';
+  document.getElementById('runAddModal').classList.add('open');
+}
+function addRunMenu(id) {
+  if (!state.extra) state.extra = { AM: [], PM: [], RUN: [] };
+  if (!state.extra.RUN) state.extra.RUN = [];
+  if (!state.extra.RUN.includes(id)) state.extra.RUN.push(id);
+  saveState();
+  closeModal('runAddModal');
   renderHome();
 }
 
@@ -662,7 +888,7 @@ function getTotals(days) {
   Object.keys(state.logs).forEach(ds => {
     const diff = (now - new Date(ds + 'T00:00:00')) / 86400000;
     if (days && diff > days) return;
-    ['AM','PM'].forEach(slot => {
+    ['AM','PM','RUN'].forEach(slot => {
       const obj = state.logs[ds][slot] || {};
       Object.keys(obj).forEach(id => { tot[id] = (tot[id] || 0) + (obj[id] || 0); });
     });
@@ -673,13 +899,18 @@ function getTotals(days) {
 function renderStats() {
   const p = document.getElementById('statPeriod').value;
   const tot = getTotals(p === 'week' ? 7 : (p === 'month' ? 30 : null));
-  document.getElementById('statBody').innerHTML = EXERCISES.map(e => `
+  document.getElementById('statBody').innerHTML = ALL_EXERCISES.map(e => `
     <tr><td>${e.name}</td><td>${e.cat}</td><td>${tot[e.id] || 0} ${e.unit}</td></tr>
   `).join('');
 
   const wtot = getTotals(7);
-  const cats = ['体幹','打撃','下半身','上半身','前腕・手首','守備'];
+  const cats = ['体幹','打撃','下半身','上半身','前腕・手首','守備','屋外ラン'];
   const vals = cats.map(c => {
+    if (c === '屋外ラン') {
+      const km = wtot.run_8km || 0;
+      const dash = wtot.run_dash || 0;
+      return Math.min(1, (km * 10 + dash * 5) / 250);
+    }
     const sum = EXERCISES.filter(e => e.cat === c).reduce((a, e) => a + (wtot[e.id] || 0), 0);
     return Math.min(1, sum / 300);
   });
@@ -689,7 +920,7 @@ function renderStats() {
 function drawRadar(labels, values) {
   const cv = document.getElementById('radarCanvas');
   const ctx = cv.getContext('2d');
-  const w = cv.width, h = cv.height, cx = w/2, cy = h/2 + 4, r = 90;
+  const w = cv.width, h = cv.height, cx = w/2, cy = h/2 + 4, r = 86;
   ctx.clearRect(0, 0, w, h);
   const n = labels.length;
   for (let lv = 1; lv <= 4; lv++) {
@@ -717,10 +948,10 @@ function drawRadar(labels, values) {
   ctx.fillStyle = 'rgba(14,165,233,0.28)'; ctx.fill();
   ctx.strokeStyle = '#ff6b35'; ctx.lineWidth = 3; ctx.stroke();
 
-  ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'center';
   for (let i = 0; i < n; i++) {
     const a = -Math.PI/2 + i * 2*Math.PI/n;
-    ctx.fillText(labels[i], cx + Math.cos(a)*(r+22), cy + Math.sin(a)*(r+18));
+    ctx.fillText(labels[i], cx + Math.cos(a)*(r+26), cy + Math.sin(a)*(r+20));
   }
 }
 

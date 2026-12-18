@@ -1,4 +1,4 @@
-const CACHE_NAME = 'baseball-challenge-v3';
+const CACHE_NAME = 'baseball-challenge-v5';
 const ASSETS = [
   './',
   './index.html',
