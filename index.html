@@ -37,28 +37,30 @@
     min-height: 100vh;
   }
   header {
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    padding: 14px 18px;
+    padding: 12px 14px;
     position: sticky; top: 0; z-index: 20;
     border-bottom: 1px solid rgba(226, 232, 240, 0.9);
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
   header h1 {
-    margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em;
-    display: flex; align-items: center; gap: 8px;
+    margin: 0; font-size: clamp(15px, 4.4vw, 18px); font-weight: 800; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 6px;
+    white-space: nowrap;
     background: linear-gradient(135deg, #0284c7, #ff6b35);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
   .pts-badge {
     background: linear-gradient(135deg, #fbbf24, #ff6b35);
     color: #ffffff;
-    padding: 6px 13px; border-radius: 999px;
+    padding: 5px 12px; border-radius: 999px;
     font-weight: 800; font-size: 13px;
+    white-space: nowrap; flex-shrink: 0;
     box-shadow: 0 4px 12px rgba(255, 107, 53, 0.35);
   }
-  main { max-width: 720px; margin: 0 auto; padding: 14px; }
+  main { max-width: 720px; margin: 0 auto; padding: 12px; }
   .page { display: none; animation: fadeIn .25s ease; }
   .page.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -66,9 +68,9 @@
   .card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 16px;
-    margin-bottom: 14px;
+    border-radius: 20px;
+    padding: 14px;
+    margin-bottom: 12px;
     box-shadow: var(--shadow);
   }
   .coach {
@@ -79,28 +81,39 @@
     box-shadow: 0 12px 24px -8px rgba(14, 165, 233, 0.45);
   }
   .coach-icon {
-    width: 52px; height: 52px; border-radius: 18px;
+    width: 48px; height: 48px; border-radius: 16px;
     background: rgba(255,255,255,0.22);
     border: 2px solid rgba(255,255,255,0.5);
     display: flex; align-items: center; justify-content: center;
-    font-size: 28px; flex-shrink: 0;
+    font-size: 26px; flex-shrink: 0;
   }
   .coach-name {
     font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
     background: rgba(255,255,255,0.22); display: inline-block;
     padding: 2px 8px; border-radius: 99px; margin-bottom: 4px;
   }
-  .coach-msg { font-size: 14px; font-weight: 700; line-height: 1.45; }
+  .coach-msg { font-size: 13.5px; font-weight: 700; line-height: 1.45; }
 
   .login-card {
     background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
     border: 1.5px solid #fed7aa;
   }
+  .login-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .login-info {
+    min-width: 0;
+    flex: 1;
+  }
 
   .btn {
     background: linear-gradient(135deg, var(--primary), var(--primary-2));
-    color: #fff; border: none; border-radius: 14px;
-    padding: 10px 16px; font-weight: 800; font-size: 13px;
+    color: #fff; border: none; border-radius: 12px;
+    padding: 9px 14px; font-weight: 800; font-size: 13px;
+    white-space: nowrap; flex-shrink: 0;
     cursor: pointer; transition: transform .12s ease, box-shadow .12s ease;
     box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
   }
@@ -119,18 +132,26 @@
   .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 10px; }
 
   .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .section-title { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  .section-title {
+    font-weight: 800; font-size: 14.5px;
+    display: flex; align-items: center; gap: 5px;
+    white-space: nowrap;
+  }
 
-  .must-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .must-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .must-box {
     background: linear-gradient(180deg, #f8fafc 0%, #f0f9ff 100%);
     border: 1px solid #e0f2fe;
-    border-radius: 16px; padding: 12px;
+    border-radius: 14px; padding: 10px;
   }
-  .must-val { font-size: 13px; font-weight: 800; color: var(--sky-dark); }
+  .must-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 4px;
+    white-space: nowrap;
+  }
+  .must-val { font-size: 12px; font-weight: 800; color: var(--sky-dark); white-space: nowrap; }
   .bar {
-    height: 10px; background: #e2e8f0; border-radius: 99px;
-    overflow: hidden; margin-top: 8px;
+    height: 9px; background: #e2e8f0; border-radius: 99px;
+    overflow: hidden; margin-top: 7px;
   }
   .bar > div {
     height: 100%;
@@ -140,12 +161,13 @@
   }
 
   .tabs {
-    display: flex; gap: 8px; margin-bottom: 12px;
-    background: #f1f5f9; padding: 5px; border-radius: 14px;
+    display: flex; gap: 6px; margin-bottom: 12px;
+    background: #f1f5f9; padding: 4px; border-radius: 14px;
   }
   .tab {
-    flex: 1; text-align: center; padding: 9px; border-radius: 10px;
+    flex: 1; text-align: center; padding: 8px 6px; border-radius: 10px;
     color: var(--muted); font-weight: 800; font-size: 13px;
+    white-space: nowrap;
     cursor: pointer; transition: all .2s ease;
   }
   .tab.active {
@@ -153,9 +175,10 @@
     box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
   }
 
+  /* メニューカード：スマホでも絶対に段落ち・崩れさせない2段構成 */
   .item {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    padding: 12px 10px; margin-bottom: 8px;
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 12px; margin-bottom: 8px;
     background: var(--card-soft);
     border: 1px solid #edf2f7;
     border-radius: 16px;
@@ -163,18 +186,33 @@
   }
   .item:last-child { margin-bottom: 0; }
   .item.done { background: #ecfdf5; border-color: #a7f3d0; }
-  .cat-pill {
-    display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px;
-    background: #e0f2fe; color: #0369a1; margin-right: 6px; font-weight: 800;
+  .item-top {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
   }
-  .item-name { font-weight: 800; font-size: 14px; color: var(--text); }
-  .item-sub { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 600; }
-  .item-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .cat-pill {
+    display: inline-block; font-size: 10.5px; padding: 2px 7px; border-radius: 99px;
+    background: #e0f2fe; color: #0369a1; margin-right: 5px; font-weight: 800;
+    vertical-align: middle; white-space: nowrap;
+  }
+  .item-name { font-weight: 800; font-size: 14px; color: var(--text); line-height: 1.35; }
+  .item-bottom {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .item-sub { font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .item-actions {
+    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+  }
+
+  .add-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 10px 12px; margin-bottom: 8px;
+    background: var(--card-soft); border: 1px solid #edf2f7; border-radius: 14px;
+  }
 
   input[type="number"], input[type="text"], select {
     background: #ffffff; color: var(--text);
     border: 1.5px solid #cbd5e1;
-    border-radius: 10px; padding: 7px 9px; font-size: 13px; font-weight: 700;
+    border-radius: 10px; padding: 6px 8px; font-size: 13px; font-weight: 700;
     outline: none;
   }
   input[type="number"]:focus, input[type="text"]:focus, select:focus {
@@ -186,41 +224,42 @@
   nav {
     position: fixed; bottom: 10px; left: 12px; right: 12px; z-index: 30;
     max-width: 696px; margin: 0 auto;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(226, 232, 240, 0.95);
     border-radius: 22px;
     box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.18);
-    display: flex; justify-content: space-around; padding: 8px 4px;
+    display: flex; justify-content: space-around; padding: 6px 4px;
   }
   nav button {
     background: none; border: none; color: #64748b; font-size: 11px; font-weight: 700;
     display: flex; flex-direction: column; align-items: center; gap: 2px;
-    padding: 4px 12px; border-radius: 14px; cursor: pointer; transition: all .15s;
+    padding: 5px 12px; border-radius: 14px; cursor: pointer; transition: all .15s;
+    white-space: nowrap;
   }
   nav button.active {
     color: var(--sky-dark); background: #e0f2fe; font-weight: 800;
   }
-  nav button span { font-size: 20px; }
+  nav button span { font-size: 19px; line-height: 1; }
 
-  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 10px; }
   .cal-head { text-align: center; font-size: 11px; color: var(--muted); font-weight: 800; padding-bottom: 4px; }
   .cal-day {
-    aspect-ratio: 1; border-radius: 12px; background: #f8fafc;
+    aspect-ratio: 1; border-radius: 10px; background: #f8fafc;
     border: 1px solid #e2e8f0;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     font-size: 12px; font-weight: 700;
   }
   .cal-day.today { border: 2px solid var(--primary); background: #fff7ed; color: var(--primary); }
-  .cal-day .stamp { font-size: 15px; line-height: 1; margin-top: 2px; }
+  .cal-day .stamp { font-size: 14px; line-height: 1; margin-top: 2px; }
 
   .stat-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   .stat-table th, .stat-table td {
     padding: 10px 6px; border-bottom: 1px solid #f1f5f9; text-align: left;
   }
-  .stat-table th { color: var(--muted); font-size: 12px; font-weight: 800; }
-  .stat-table td:last-child, .stat-table th:last-child { text-align: right; font-weight: 800; color: var(--sky-dark); }
+  .stat-table th { color: var(--muted); font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .stat-table td:last-child, .stat-table th:last-child { text-align: right; font-weight: 800; color: var(--sky-dark); white-space: nowrap; }
 
   .modal-bg {
     display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
@@ -229,14 +268,14 @@
   }
   .modal-bg.open { display: flex; }
   .modal {
-    background: #ffffff; border: 1px solid var(--border); border-radius: 24px;
-    width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; padding: 18px;
+    background: #ffffff; border: 1px solid var(--border); border-radius: 22px;
+    width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; padding: 16px;
     box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.28);
   }
   .anim-stage {
     background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 100%);
     border: 1.5px dashed #7dd3fc;
-    border-radius: 18px; height: 150px;
+    border-radius: 16px; height: 150px;
     display: flex; align-items: center; justify-content: center; margin: 10px 0;
   }
   .anim-dot {
@@ -253,6 +292,14 @@
   .slow .anim-dot { animation-duration: 2.1s; }
   iframe.yt { width: 100%; height: 220px; border: 0; border-radius: 14px; background: #0f172a; }
   .muted { color: var(--muted); font-size: 12px; font-weight: 600; }
+
+  /* 特に幅の狭いスマホ（390px以下）用の微調整 */
+  @media (max-width: 390px) {
+    .login-card .section-title { font-size: 13.5px; }
+    .btn { padding: 8px 11px; font-size: 12px; }
+    .must-grid { gap: 8px; }
+    .must-box { padding: 9px; }
+  }
 </style>
 </head>
 <body>
@@ -273,9 +320,9 @@
     </div>
 
     <div class="card login-card" id="loginCard">
-      <div class="row">
-        <div>
-          <div class="section-title">🎁 毎日のログインボーナス</div>
+      <div class="login-row">
+        <div class="login-info">
+          <div class="section-title">🎁 ログインボーナス</div>
           <div class="muted" id="loginStatus">まだ受け取っていません</div>
         </div>
         <button class="btn" id="loginBtn" onclick="claimLogin()">+10pt ゲット</button>
@@ -286,11 +333,11 @@
       <div class="section-title">🔥 毎日のマスト目標</div>
       <div class="must-grid">
         <div class="must-box">
-          <div class="row"><span style="font-size:13px;font-weight:800;">腹筋</span><span id="mustAbsTxt" class="must-val">0/300回</span></div>
+          <div class="must-head"><span style="font-size:13px;font-weight:800;">腹筋</span><span id="mustAbsTxt" class="must-val">0/300回</span></div>
           <div class="bar"><div id="mustAbsBar" style="width:0%"></div></div>
         </div>
         <div class="must-box">
-          <div class="row"><span style="font-size:13px;font-weight:800;">素振り</span><span id="mustSwingTxt" class="must-val">0/300回</span></div>
+          <div class="must-head"><span style="font-size:13px;font-weight:800;">素振り</span><span id="mustSwingTxt" class="must-val">0/300回</span></div>
           <div class="bar"><div id="mustSwingBar" style="width:0%"></div></div>
         </div>
       </div>
@@ -299,7 +346,7 @@
     <div class="card">
       <div class="row" style="margin-bottom:10px;">
         <div class="section-title">📋 本日のメニュー</div>
-        <button class="btn btn-sm btn-sky" onclick="openAddModal()">＋ メニュー追加</button>
+        <button class="btn btn-sm btn-sky" onclick="openAddModal()">＋ 追加</button>
       </div>
       <div class="tabs">
         <div class="tab active" id="tab-AM" onclick="switchSlot('AM')">☀️ AM（午前）</div>
@@ -336,7 +383,7 @@
     <div class="card">
       <div class="row">
         <div class="section-title" id="calTitle">📅 カレンダー</div>
-        <div class="muted">⭐=達成 / 👟=ログイン</div>
+        <div class="muted" style="white-space:nowrap;">⭐達成 / 👟ログイン</div>
       </div>
       <div class="cal-grid" id="calGrid"></div>
     </div>
@@ -348,7 +395,7 @@
       <div class="section-title" style="margin-bottom:10px;">⚙️ 設定</div>
       <label class="muted">ニックネーム</label>
       <div class="row" style="margin-top:6px;">
-        <input type="text" id="nickInput" placeholder="例：しょうた" style="flex:1;">
+        <input type="text" id="nickInput" placeholder="例：しょうた" style="flex:1;min-width:0;">
         <button class="btn" onclick="saveNick()">保存</button>
       </div>
     </div>
@@ -371,7 +418,7 @@
 <div class="modal-bg" id="infoModal">
   <div class="modal">
     <div class="row">
-      <div style="font-weight:800;font-size:16px;" id="mTitle">種目名</div>
+      <div style="font-weight:800;font-size:15px;" id="mTitle">種目名</div>
       <button class="btn btn-sm btn-sub" onclick="closeModal('infoModal')">閉じる</button>
     </div>
     <div class="tabs" style="margin-top:12px;">
@@ -518,7 +565,7 @@ function renderHome() {
   document.getElementById('hdrPts').textContent = `${state.points} pt`;
   const t = todayStr();
   const claimed = !!state.logins[t];
-  document.getElementById('loginStatus').textContent = claimed ? '本日分は受け取り済み！ナイスログイン🎉' : 'まだ受け取っていません！';
+  document.getElementById('loginStatus').textContent = claimed ? '本日分は受取済み！🎉' : 'まだ受け取っていません';
   document.getElementById('loginBtn').disabled = claimed;
   document.getElementById('loginBtn').textContent = claimed ? '受取済' : '+10pt ゲット';
 
@@ -549,14 +596,16 @@ function renderHome() {
     const isDone = Number(v) >= ex.target;
     return `
       <div class="item ${isDone ? 'done' : ''}">
-        <div>
+        <div class="item-top">
           <div class="item-name"><span class="cat-pill">${ex.cat}</span>${ex.name}${isDone ? ' ✅' : ''}</div>
-          <div class="item-sub">目安: ${ex.target}${ex.unit}</div>
-        </div>
-        <div class="item-actions">
           <button class="btn btn-sm btn-sub" onclick="openInfo('${ex.id}')">解説</button>
-          <input type="number" min="0" value="${v}" placeholder="0" onchange="saveVal('${ex.id}', this.value)">
-          <span class="muted">${ex.unit}</span>
+        </div>
+        <div class="item-bottom">
+          <div class="item-sub">目安: ${ex.target}${ex.unit}</div>
+          <div class="item-actions">
+            <input type="number" min="0" value="${v}" placeholder="0" onchange="saveVal('${ex.id}', this.value)">
+            <span class="muted">${ex.unit}</span>
+          </div>
         </div>
       </div>`;
   }).join('');
@@ -592,8 +641,8 @@ function openAddModal() {
   const opts = EXERCISES.filter(e => !cur.has(e.id));
   document.getElementById('addList').innerHTML = opts.length
     ? opts.map(e => `
-      <div class="item">
-        <div><div class="item-name"><span class="cat-pill">${e.cat}</span>${e.name}</div></div>
+      <div class="add-item">
+        <div class="item-name"><span class="cat-pill">${e.cat}</span>${e.name}</div>
         <button class="btn btn-sm btn-sky" onclick="addMenu('${e.id}')">追加</button>
       </div>`).join('')
     : '<div class="muted">すべての種目がすでに表示されています。</div>';
