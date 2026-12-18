@@ -392,7 +392,7 @@
     </div>
     <div class="card">
       <div class="section-title" style="margin-bottom:6px;">🛠️ データ管理</div>
-      <div class="muted" style="margin-bottom:12px;">初回は過去6日分のサンプルデータが入っています。</div>
+      <div class="muted" style="margin-bottom:12px;">これまでの記録・ポイント・ログイン履歴をすべて消去して、最初からやり直せます。</div>
       <button class="btn btn-sub" onclick="resetData()">データを初期化する</button>
     </div>
   </section>
@@ -546,7 +546,8 @@ const DAY_NAMES = ['日', '月', '火', '水', '木', '金', '土'];
 const DEFAULT_AM = ['abs','swing','squat','lunge','plank','pushup','back','hiplift','calf','stretch'];
 const DEFAULT_PM = ['abs','swing','grip','snapball','pronation','sideplank','field_gb','field_2b_ss','field_2b_2b','field_relay'];
 
-const KEY = 'baseball_challenge_pwa_v1';
+const KEY = 'baseball_challenge_pwa_v7';
+const LEGACY_KEYS = ['baseball_challenge_pwa_v1', 'baseball_challenge_v1'];
 let state = loadState();
 let curSlot = 'AM';
 let curEx = null;
@@ -555,31 +556,17 @@ function todayStr() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
-function dateOffset(days) {
-  const d = new Date(); d.setDate(d.getDate() + days);
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+
+function createEmptyState() {
+  return { nick: 'プレーヤー', points: 0, logins: {}, logs: {}, extra: { AM: [], PM: [], RUN: [] }, customYt: {} };
 }
 
-function createSampleState() {
-  const logs = {};
-  const logins = {};
-  for (let i = 6; i >= 1; i--) {
-    const ds = dateOffset(-i);
-    logins[ds] = true;
-    const dow = new Date(ds + 'T00:00:00').getDay();
-    const runObj = {};
-    if (RUN_SCHEDULE[dow].includes('run_8km')) runObj.run_8km = 8;
-    if (RUN_SCHEDULE[dow].includes('run_dash')) runObj.run_dash = 10;
-    logs[ds] = {
-      AM: { abs: 150, swing: 150, squat: 30, plank: 60 },
-      PM: { abs: 150, swing: 150, field_gb: 20, grip: 30 },
-      RUN: runObj
-    };
-  }
-  return { nick: 'プレーヤー', points: 180, logins, logs, extra: { AM: [], PM: [], RUN: [] }, customYt: {} };
+function clearLegacyKeys() {
+  try { LEGACY_KEYS.forEach(k => localStorage.removeItem(k)); } catch (e) {}
 }
 
 function loadState() {
+  clearLegacyKeys();
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
@@ -587,10 +574,12 @@ function loadState() {
       if (!parsed.customYt) parsed.customYt = {};
       if (!parsed.extra) parsed.extra = { AM: [], PM: [], RUN: [] };
       if (!parsed.extra.RUN) parsed.extra.RUN = [];
+      if (!parsed.logins) parsed.logins = {};
+      if (!parsed.logs) parsed.logs = {};
       return parsed;
     }
   } catch (e) {}
-  const s = createSampleState();
+  const s = createEmptyState();
   localStorage.setItem(KEY, JSON.stringify(s));
   return s;
 }
@@ -981,9 +970,13 @@ function saveNick() {
   saveState(); renderHome();
 }
 function resetData() {
-  if (!confirm('データを初期化しますか？')) return;
-  state = createSampleState();
-  saveState(); renderAll();
+  if (!confirm('データを初期化しますか？（すべての記録・ポイントが0になります）')) return;
+  clearLegacyKeys();
+  localStorage.removeItem(KEY);
+  state = createEmptyState();
+  saveState();
+  renderAll();
+  alert('データを初期化しました。');
 }
 
 function goPage(p, btn) {
